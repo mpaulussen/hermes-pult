@@ -1,0 +1,6 @@
+# Kopieren nach pult.conf und anpassen (pult.conf bleibt lokal, sie kommt nicht ins Repository).
+# HERMES_PYTHON=/Users/<du>/.hermes/tools/python-<version>/bin/python3
+# HERMES_AGENT=/Users/<du>/.hermes/hermes-agent
+# HERMES_HOME=/Users/<du>/.hermes/profiles/<profil>
+# PULT_PORT=8765
+# PULT_ADRESSE=127.0.0.1        # nur auf dem Mac erreichbar; 0.0.0.0 auch für das iPhone im WLAN

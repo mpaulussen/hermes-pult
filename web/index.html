@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hermes-Pult</title>
+  <meta name="description" content="Bedienabläufe für Hermes auf dem Mac und dem iPhone">
+  <meta name="theme-color" content="#1f4d4a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hermes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <h1><button type="button" class="marke" id="heim" aria-label="Hermes-Pult, zur Übersicht">Hermes-Pult</button></h1>
+    <nav aria-label="Bereiche">
+      <button type="button" class="reiter" id="reiter-pult" aria-current="page">Pult</button>
+      <button type="button" class="reiter" id="reiter-hilfe">Hilfe</button>
+    </nav>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <section id="anmelden" hidden aria-labelledby="anmelden-titel">
+      <h2 id="anmelden-titel">Schlüssel eingeben</h2>
+      <p>Den Schlüssel zeigt der Mac beim Start des Pults an. Er wird danach auf diesem Gerät gemerkt.</p>
+      <form id="anmelden-form">
+        <label for="schluessel">Schlüssel</label>
+        <input id="schluessel" name="schluessel" type="password" autocomplete="current-password" required>
+        <button type="submit" class="haupt">Öffnen</button>
+        <p class="fehler" id="anmelden-fehler" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="pult" hidden>
+      <section aria-labelledby="wartet-titel" class="block">
+        <h2 id="wartet-titel">Was wartet</h2>
+        <ul class="wartet" id="wartet"></ul>
+        <p class="leise" id="wartet-leer" hidden>Gerade wartet nichts. Unten findest du alle Abläufe.</p>
+      </section>
+      <div id="gruppen"></div>
+    </section>
+
+    <section id="lauf" hidden aria-labelledby="lauf-titel">
+      <div class="lauf-kopf">
+        <h2 id="lauf-titel"></h2>
+        <button type="button" class="neben" id="abbrechen">Abbrechen</button>
+      </div>
+      <ol class="verlauf" id="verlauf" aria-live="polite" aria-relevant="additions"></ol>
+      <div id="frage" class="frage" hidden>
+        <h3 id="frage-text" tabindex="-1"></h3>
+        <div class="wahl" id="wahl"></div>
+        <button type="button" class="neben" id="eigene" aria-expanded="false" aria-controls="frei">Eigene Worte eingeben</button>
+        <form id="frei" class="frei">
+          <label for="frei-text" id="frei-label">Deine Antwort</label>
+          <textarea id="frei-text" rows="3"></textarea>
+          <div class="frei-knoepfe">
+            <button type="submit" class="haupt" id="frei-senden">Senden</button>
+            <button type="button" class="neben" id="frei-ueberspringen">Überspringen</button>
+          </div>
+        </form>
+      </div>
+      <div id="ende" class="ende" hidden>
+        <p id="ende-text" role="status"></p>
+        <button type="button" class="haupt" id="zurueck">Zur Übersicht</button>
+      </div>
+    </section>
+
+    <section id="hilfe" hidden aria-labelledby="hilfe-titel">
+      <h2 id="hilfe-titel">Hilfe</h2>
+      <div class="block">
+        <h3>Wie das Pult arbeitet</h3>
+        <p>Jeder Ablauf hier ist derselbe wie der Befehl im Terminal (etwa /lernen oder /haltung). Fragen erscheinen
+          als Knöpfe; wo du eigene Worte sagen kannst, gibt es ein Textfeld. Alles bleibt auf deinem Mac. Nur was du
+          ausdrücklich für den Chat freigibst, darf ChatGPT verwenden.</p>
+        <p>Ein Ablauf läuft auf dem Mac weiter, auch wenn du die Seite schließt. Öffnest du das Pult auf einem anderen
+          Gerät, machst du dort weiter, wo du warst. Eine offene Frage wartet 30 Minuten.</p>
+        <p>Das Gespräch mit Hermes bleibt in <code>markus chat</code>. Änderungen am Gedächtnis aus dem Pult sieht ein
+          laufender Chat erst nach dem nächsten Start.</p>
+      </div>
+      <div id="hilfe-liste"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+:root {
+  --grund: #f6f4ef;
+  --flaeche: #ffffff;
+  --linie: #d9d4c8;
+  --text: #1d1d1b;
+  --leise: #5b5850;
+  --akzent: #1f4d4a;
+  --akzent-text: #ffffff;
+  --akzent-hell: #e3eeec;
+  --warnung: #8a2b14;
+  --fokus: #c46a1a;
+  --radius: 12px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #161816;
+    --flaeche: #1f2220;
+    --linie: #3a3e3b;
+    --text: #ecebe6;
+    --leise: #a9a79f;
+    --akzent: #7cc2b8;
+    --akzent-text: #0f1f1d;
+    --akzent-hell: #233532;
+    --warnung: #f0a58c;
+    --fokus: #f2a65a;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.sprung {
+  position: absolute; left: 8px; top: -48px; padding: 8px 12px;
+  background: var(--akzent); color: var(--akzent-text); border-radius: 8px; z-index: 2;
+}
+.sprung:focus { top: 8px; }
+
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+.kopf {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; background: var(--grund); border-bottom: 1px solid var(--linie);
+}
+.kopf h1 { margin: 0; font-size: 1.15rem; }
+.marke { background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 700; color: var(--akzent); cursor: pointer; }
+.kopf nav { display: flex; gap: 4px; }
+.reiter {
+  min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid transparent;
+  background: none; color: var(--leise); font: inherit; font-size: .95rem; cursor: pointer;
+}
+.reiter[aria-current="page"] { background: var(--akzent-hell); color: var(--text); border-color: var(--linie); }
+
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+main:focus { outline: none; }
+
+h2 { font-size: 1.3rem; margin: 8px 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+code { font-size: .92em; background: var(--akzent-hell); padding: 1px 5px; border-radius: 5px; }
+.leise { color: var(--leise); }
+.block { margin-bottom: 28px; }
+
+.wartet { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wartet button {
+  width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 56px; padding: 12px 16px; border-radius: var(--radius);
+  border: 1px solid var(--akzent); background: var(--akzent-hell); color: var(--text); font: inherit; cursor: pointer;
+}
+.wartet .titel { font-weight: 650; }
+.wartet .zusatz { color: var(--leise); font-size: .95rem; }
+.wartet .pfeil { color: var(--akzent); font-size: 1.3rem; flex: none; }
+
+.gruppe { margin-bottom: 24px; }
+.gruppe h2 { font-size: 1rem; text-transform: none; color: var(--leise); margin-bottom: 8px; }
+.ablaeufe { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .ablaeufe { grid-template-columns: 1fr 1fr; } }
+.ablaeufe button {
+  width: 100%; height: 100%; text-align: left; min-height: 56px; padding: 12px 16px;
+  border-radius: var(--radius); border: 1px solid var(--linie); background: var(--flaeche); color: var(--text);
+  font: inherit; cursor: pointer;
+}
+.ablaeufe .titel { display: block; font-weight: 650; }
+.ablaeufe .text { display: block; color: var(--leise); font-size: .92rem; margin-top: 2px; }
+.ablaeufe button:hover, .wartet button:hover { border-color: var(--akzent); }
+
+.lauf-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lauf-kopf h2 { margin: 8px 0; }
+
+.verlauf { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.verlauf li { white-space: pre-wrap; overflow-wrap: anywhere; }
+.verlauf .meldung { padding: 12px 14px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.verlauf .frage-alt { color: var(--leise); font-size: .95rem; padding: 0 4px; }
+.verlauf .antwort {
+  justify-self: end; max-width: 85%; padding: 8px 12px; border-radius: var(--radius);
+  background: var(--akzent); color: var(--akzent-text);
+}
+
+.frage { padding: 16px; border-radius: var(--radius); background: var(--flaeche); border: 2px solid var(--akzent); }
+.frage h3 { white-space: pre-wrap; font-size: 1.05rem; line-height: 1.45; }
+.frage h3:focus { outline: none; }
+.wahl { display: grid; gap: 8px; margin: 12px 0; }
+
+button.haupt, button.neben, .wahl button {
+  min-height: 48px; padding: 10px 16px; border-radius: 10px; font: inherit; cursor: pointer; text-align: left;
+}
+button.haupt, .wahl button { background: var(--akzent); color: var(--akzent-text); border: 1px solid var(--akzent); }
+.wahl button { font-weight: 600; }
+button.neben { background: none; color: var(--text); border: 1px solid var(--linie); }
+button:disabled { opacity: .55; cursor: default; }
+
+.frei { display: grid; gap: 8px; margin-top: 8px; }
+.frei label { font-size: .95rem; color: var(--leise); }
+textarea, input[type="password"] {
+  width: 100%; font: inherit; color: var(--text); background: var(--grund);
+  border: 1px solid var(--linie); border-radius: 10px; padding: 10px 12px;
+}
+.frei-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ende { padding: 16px; border-radius: var(--radius); background: var(--akzent-hell); border: 1px solid var(--linie); }
+.ende p { white-space: pre-wrap; }
+
+#anmelden form { display: grid; gap: 10px; max-width: 420px; }
+.fehler { color: var(--warnung); min-height: 1.5em; }
+
+.hilfe-eintrag { padding: 12px 0; border-top: 1px solid var(--linie); }
+.hilfe-eintrag h3 { margin-bottom: 4px; }
+.hilfe-eintrag p { color: var(--leise); margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .frage { animation: auf .18s ease-out; }
+  @keyframes auf { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
